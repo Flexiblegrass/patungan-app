@@ -7,8 +7,8 @@ export const Logo = () => {
       <Image
         src={logo}
         alt="App Logo"
-        width={40} // Adjust width and height as needed
-        height={40}
+        width={100}
+        height={100}
       />
     </div>
   );

@@ -29,56 +29,56 @@ export default function Home() {
   const [receiptDataUriForReport, setReceiptDataUriForReport] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const [typedText, setTypedText] = useState('#Coba');
-  const words = ['AjaDulu', 'Lagi', 'AjaDulu', 'Mulai', 'AjaDulu', 'Berani', 'AjaDulu', 'Gagal', 'AjaDulu', 'Kawan'];
+  const [typedText, setTypedText] = useState('#Bayar ');
+  const words = ['tagihannya', 'makanannya', 'hutangnya', 'mudah', 'cepat']
 
   const [tourEnabled, setTourEnabled] = useState(false);
 
   useEffect(() => {
-    let wordIndex = 0;
-    let isDeleting = false;
-    let currentWord = '';
-    let timeoutId: NodeJS.Timeout;
+  let wordIndex = 0;
+  let isDeleting = false;
+  let currentWord = '';
+  let timeoutId: NodeJS.Timeout;
 
-    const type = () => {
-      const fullWord = words[wordIndex];
-      
-      if (isDeleting) {
-        currentWord = fullWord.substring(0, currentWord.length - 1);
-      } else {
-        currentWord = fullWord.substring(0, currentWord.length + 1);
-      }
-      
-      setTypedText(`#Coba${currentWord}`);
-      
-      let typeSpeed = isDeleting ? 100 : 150;
+  const type = () => {
+    const fullWord = words[wordIndex];
 
-      if (!isDeleting && currentWord === fullWord) {
-        typeSpeed = 1000; // Pause at end
-        isDeleting = true;
-      } else if (isDeleting && currentWord === '') {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        typeSpeed = 500; // Pause before new word
-      }
+    if (isDeleting) {
+      currentWord = fullWord.substring(0, currentWord.length - 1);
+    } else {
+      currentWord = fullWord.substring(0, currentWord.length + 1);
+    }
 
-      timeoutId = setTimeout(type, typeSpeed);
-    };
+    // Prefix tetap #Bayar
+    setTypedText(`#Bayar ${currentWord}`);
 
-    type();
+    let typeSpeed = isDeleting ? 100 : 150;
 
-    return () => clearTimeout(timeoutId);
-  }, []);
+    if (!isDeleting && currentWord === fullWord) {
+      typeSpeed = 1000;
+      isDeleting = true;
+    } else if (isDeleting && currentWord === '') {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      typeSpeed = 500;
+    }
+
+    timeoutId = setTimeout(type, typeSpeed);
+  };
+
+  type();
+
+  return () => clearTimeout(timeoutId);
+}, []);
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background px-4 md:px-8">
         <div className="flex items-center gap-2">
-        <a href="https://bayargess.vercel.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 no-underline text-foreground">
+        <a  target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 no-underline text-foreground">
           <Logo />
-          <h1 className="text-2xl font-bold tracking-tight font-headline">
-            bayarGess
-          </h1>
+      
         </a>
         </div>
         <div className="flex items-center gap-2">
@@ -99,22 +99,20 @@ export default function Home() {
                     <div className="mb-2 sm:mb-0">
               <p className="text-xs text-base-content/80">
                 &copy; {new Date().getFullYear()}{" "}
-                <span className="font-medium text-primary">bayarGess</span>. All rights
+                <span className="font-medium text-primary">Pecah Bill</span>. All rights
                 reserved.<span className="animated-highlight-text text-black">{typedText}</span>
                         </p>
                         
                     </div>
             <div className="flex items-center space-x-1 text-xs">
-              <span className="text-base-content/70">Crafted with </span>
+              {/* <span className="text-base-content/70">Crafted with </span>
               <div className="flex items-center justify-center">
                   <Image
                     src={logof}
                     alt="logo craft"
                   />
-                </div> 
-              <a href="https://github.com/faaadelmr" className="text-primary hover:text-primary/80 transition-colors duration-300">
-                faaadelmr
-              </a>
+                </div>  */}
+
                 </div>
             </div>
         </div>

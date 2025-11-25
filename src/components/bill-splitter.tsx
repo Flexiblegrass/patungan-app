@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, type ChangeEvent, useRef } from "react";
@@ -108,11 +107,11 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
   const tourSteps = [
     {
       element: '[data-intro-id="step-1-upload"]',
-      intro: '<b>Langkah 1: Tambah Item</b><br/><b>Opsi A (AI):</b> Unggah struk Anda di sini. AI kami akan otomatis memindai dan menambahkan semua item.<br/><b>Opsi B (Manual):</b> Klik "Tambah Item" untuk mengisi sendiri rincian tagihan dan nominalnya.',
+      intro: '<b>Langkah 1: Tambah Item</b><br/>Klik "Tambah Item" untuk mengisi sendiri rincian tagihan dan nominalnya.',
     },
     {
         element: '[data-intro-id="step-2-participants-card"]',
-        intro: '<b>Langkah 2: Tambah & Tugaskan Peserta</b><br/><b>Opsi A (AI):</b> Gunakan kartu "AI Peserta:Item" untuk mengisi daftar orang dan pembagian daftar pesanan dengan AI.<br/><b>Opsi B (Manual):</b> Tambahkan peserta di sini, lalu klik tombol "Bagi rata" pada daftar tagihan setiap item untuk memilih manual peserta tagihannya.',
+        intro: '<b>Langkah 2: Tambah & Tugaskan Peserta</b><br/>Tambahkan peserta di sini, lalu klik tombol "Bagi rata" pada daftar tagihan setiap item untuk memilih manual peserta tagihannya.',
     },
     {
         element: '[data-intro-id="step-5-summary"]',
@@ -352,7 +351,7 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
             filter: filter,
         });
         const link = document.createElement('a');
-        link.download = 'bayargess.jpeg';
+        link.download = 'pecah-bill.jpeg';
         link.href = dataUrl;
         link.click();
         toast({ title: "Berhasil Disimpan", description: "Ringkasan tagihan telah diunduh." });
@@ -522,35 +521,8 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
 
       <div className="lg:col-span-2 space-y-8">
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8" data-intro-id="step-2-participants-card">
-        <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <ClipboardSignature className="text-primary" />
-                    AI Peserta:Item
-                </CardTitle>
-                <CardDescription>
-                    Form ini akan membuat daftar nama peserta dari teks, lalu membagi mereka ke item pesanan yang tersedia secara otomatis. <br />
-                   <span className="text-xs text-gray-500"> NP: </span><span className="text-xs italic text-gray-500"> Pastikan penulisan item pada form anda sama dengan daftar item tagihan yang telah dibuat. Dan cek kembali pembagian itemnya apakah sudah sesuai.</span>
-                </CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Textarea
-                    placeholder={`Contoh:\n1. Budi: Nasi Goreng, Es Teh\n2. Ani: Mie Ayam`}
-                    value={assignmentText}
-                    onChange={(e) => setAssignmentText(e.target.value)}
-                    rows={6}
-                    disabled={isAnalyzingText}
-                />
-            </CardContent>
-            <CardFooter>
-                <Button onClick={handleAnalyzeText} disabled={isAnalyzingText} className="w-full">
-                    {isAnalyzingText ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                    Analisis Teks
-                </Button>
-            </CardFooter>
-        </Card>
-         <Card>
+        <div>
+         <Card data-intro-id="step-2-participants-card">
           <CardHeader>
               <CardTitle className="flex items-center gap-2">
               <Users className="text-primary" />
@@ -592,24 +564,15 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
 
         <Card data-intro-id="step-1-upload">
           <CardHeader>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <CardTitle className="flex items-center gap-2">
-                        <ReceiptText className="text-primary" />
-                        Daftar Tagihan
-                    </CardTitle>
-                    <CardDescription>
-                        Unggah struk atau tambahkan item secara manual.
-                    </CardDescription>
-                </div>
+            <CardTitle className="flex items-center gap-2">
+              <ClipboardSignature className="text-primary" />
+              Tambah Item
+            </CardTitle>
+            <CardDescription>
+              Tambahkan item untuk memulai.
+            </CardDescription>
+            <div className="flex justify-between items-center">
                 <div className="flex gap-2 w-full sm:w-auto">
-                    <Button asChild variant="outline" className="flex-1">
-                      <Label className="cursor-pointer">
-                        {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-                        Unggah Struk
-                        <Input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} disabled={isAnalyzing}/>
-                      </Label>
-                    </Button>
                     <Button onClick={handleAddItem} className="flex-1">
                         <Plus className="mr-2 h-4 w-4" /> Tambah Item
                     </Button>
@@ -621,7 +584,6 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
                 {items.length === 0 && !isAnalyzing && (
                     <div className="text-center text-muted-foreground py-8">
                         <p>Belum ada item.</p>
-                        <p className="text-sm">Tambahkan item atau unggah struk untuk memulai.</p>
                     </div>
                 )}
                 {isAnalyzing && items.length === 0 && (
@@ -863,7 +825,7 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
                 <div className="space-y-4 text-black">
                     <div className="text-center">
                         <Image src="/logo.png" alt="Logo" width={80} height={80} className="mx-auto mb-2" />
-                        <h3 className="text-lg font-bold text-center">Rincian Tagihanya Gess..</h3>
+                        <h3 className="text-lg font-bold text-center">Rincian Tagihannya Bub</h3>
                     </div>
 
                     <Separator className="bg-gray-300" />
@@ -940,9 +902,6 @@ export default function BillSplitter({ tourEnabled, onTourExit }: BillSplitterPr
                         {shippingCost > 0 && <div className="flex justify-between"><span>Ongkos Kirim:</span> <span>{Number(shippingCost).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}</span></div>}
                     </div>
                     <Separator className="bg-gray-300"/>
-                    <div className="text-center text-xs text-gray-500 mt-4">
-                        Dibuat dengan <a href="https://bayargess.vercel.app" target="_blank" rel="noopener noreferrer" className="underline">bayargess.vercel.app</a>
-                    </div>
                 </div>
             </div>
           </div>
